@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title Challenge - IntegraComex</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body class="bg-light text-dark" id="themeBody">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Listado de clientes", "Index", "Clientes", new { area = "" }, new { @class = "navbar-brand" })
+            <button id="toggleTheme" class="btn btn-outline-light btn-sm ms-auto">🌙 / ☀️</button>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Challenge ASP.NET</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+        $(function () {
+            // cambio en el body
+            if (localStorage.getItem("theme") === "dark") {
+                setDarkTheme();
+            } else {
+                setLightTheme();
+            }
+
+            $("#toggleTheme").on("click", function () {
+                if ($("#themeBody").hasClass("bg-dark")) {
+                    setLightTheme();
+                    localStorage.setItem("theme", "light");
+                } else {
+                    setDarkTheme();
+                    localStorage.setItem("theme", "dark");
+                }
+            });
+
+            // cambio en table
+            function setDarkTheme() {
+                $("#themeBody").removeClass("bg-light text-dark").addClass("bg-dark text-light");
+                $("#mainNavbar").removeClass("navbar-light bg-light").addClass("navbar-dark bg-dark");
+                $("table").removeClass("table-light").addClass("table-dark text-light");
+                $("#toggleTheme").removeClass("btn-outline-dark").addClass("btn-outline-light");
+            }
+
+            function setLightTheme() {
+                $("#themeBody").removeClass("bg-dark text-light").addClass("bg-light text-dark");
+                $("#mainNavbar").removeClass("navbar-dark bg-dark").addClass("navbar-light bg-light");
+                $("table").removeClass("table-dark text-light").addClass("table-light");
+                $("#toggleTheme").removeClass("btn-outline-light").addClass("btn-outline-dark");
+            }
+        });
+    </script>
+</body>
+</html>
